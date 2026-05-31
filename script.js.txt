@@ -1,0 +1,553 @@
+// ===== Данные профессий =====
+const professions = [
+    {
+        id: 1,
+        title: 'Машиностроение и мехатроника',
+        category: 'engineering',
+        description: 'Проектирование, производство и обслуживание машин, механизмов и мехатронных систем, объединяющих механику, электронику и программирование.',
+        icon: 'fa-cogs',
+        details: {
+            skills: 'Знание физики, математики, черчения, основ программирования микроконтроллеров',
+            education: 'Технические вузы, колледжи машиностроительного профиля',
+            prospects: 'Инженер-конструктор, технолог, мехатроник, сервисный инженер',
+            salary: '60 000 – 180 000 ₽'
+        },
+        tags: ['инженерия', 'производство', 'механика']
+    },
+    {
+        id: 2,
+        title: 'Робототехника и автоматизация',
+        category: 'engineering',
+        description: 'Создание, программирование и обслуживание роботов и автоматизированных систем для промышленности, медицины и быта.',
+        icon: 'fa-robot',
+        details: {
+            skills: 'Программирование (Python, C++), электроника, механика, сенсорика',
+            education: 'Робототехнические факультеты, мехмат, физтех',
+            prospects: 'Инженер-робототехник, разработчик АСУ ТП, системный интегратор',
+            salary: '70 000 – 250 000 ₽'
+        },
+        tags: ['роботы', 'программирование', 'инновации']
+    },
+    {
+        id: 3,
+        title: 'Электроника и радиотехника',
+        category: 'engineering',
+        description: 'Разработка и обслуживание электронных устройств, схем, печатных плат и радиотехнического оборудования.',
+        icon: 'fa-microchip',
+        details: {
+            skills: 'Физика полупроводников, схемотехника, пайка, работа с измерительными приборами',
+            education: 'Радиотехнические факультеты, колледжи связи',
+            prospects: 'Инженер-электронщик, радиотехник, разработчик печатных плат',
+            salary: '55 000 – 160 000 ₽'
+        },
+        tags: ['электроника', 'схемы', 'приборы']
+    },
+    {
+        id: 4,
+        title: 'Энергетика и электротехника',
+        category: 'engineering',
+        description: 'Генерация, передача и распределение электроэнергии, проектирование и обслуживание электроустановок и энергосистем.',
+        icon: 'fa-bolt',
+        details: {
+            skills: 'Электротехника, физика, знание ПУЭ, работа с высоковольтным оборудованием',
+            education: 'Энергетические институты, электромеханические колледжи',
+            prospects: 'Инженер-энергетик, электромонтажник, диспетчер энергосистемы',
+            salary: '50 000 – 170 000 ₽'
+        },
+        tags: ['электричество', 'энергия', 'сети']
+    },
+    {
+        id: 5,
+        title: 'Материаловедение и металлургия',
+        category: 'engineering',
+        description: 'Изучение свойств материалов, разработка новых сплавов и технологий обработки металлов для промышленности.',
+        icon: 'fa-atom',
+        details: {
+            skills: 'Химия, физика твёрдого тела, лабораторный анализ, знание ГОСТов',
+            education: 'Металлургические институты, химфаки университетов',
+            prospects: 'Инженер-металлург, материаловед, лаборант спектрального анализа',
+            salary: '55 000 – 150 000 ₽'
+        },
+        tags: ['металлы', 'сплавы', 'исследования']
+    },
+    {
+        id: 6,
+        title: 'Технологические производства',
+        category: 'engineering',
+        description: 'Организация и управление производственными процессами, внедрение бережливых технологий и оптимизация линий.',
+        icon: 'fa-industry',
+        details: {
+            skills: 'Управление процессами, логистика, Lean-технологии, знание ISO',
+            education: 'Инженерно-экономические факультеты, технические колледжи',
+            prospects: 'Технолог производства, начальник цеха, менеджер по качеству',
+            salary: '50 000 – 140 000 ₽'
+        },
+        tags: ['производство', 'управление', 'оптимизация']
+    },
+    {
+        id: 7,
+        title: 'Технологические машины и оборудование',
+        category: 'engineering',
+        description: 'Проектирование, эксплуатация и ремонт станков, прессов, конвейеров и другого промышленного оборудования.',
+        icon: 'fa-gears',
+        details: {
+            skills: 'Черчение, сопромат, гидравлика, диагностика оборудования',
+            education: 'Машиностроительные факультеты, индустриальные колледжи',
+            prospects: 'Инженер-механик, мастер по ремонту, конструктор оснастки',
+            salary: '55 000 – 150 000 ₽'
+        },
+        tags: ['оборудование', 'ремонт', 'станки']
+    },
+    {
+        id: 8,
+        title: 'Качество и управление в технических системах',
+        category: 'engineering',
+        description: 'Контроль качества продукции, внедрение систем менеджмента качества, проведение аудитов и испытаний.',
+        icon: 'fa-clipboard-check',
+        details: {
+            skills: 'Статистика, метрология, знание стандартов ISO 9001, внимательность',
+            education: 'Технические вузы, специализация "Управление качеством"',
+            prospects: 'Инженер по качеству, аудитор, метролог, контролёр ОТК',
+            salary: '45 000 – 130 000 ₽'
+        },
+        tags: ['качество', 'стандарты', 'контроль']
+    },
+    {
+        id: 9,
+        title: 'Приборостроение',
+        category: 'engineering',
+        description: 'Разработка и производство точных измерительных приборов, датчиков и контрольно-измерительной аппаратуры.',
+        icon: 'fa-gauge-high',
+        details: {
+            skills: 'Точная механика, оптика, электроника, калибровка приборов',
+            education: 'Приборостроительные факультеты, оптико-механические колледжи',
+            prospects: 'Инженер-приборостроитель, оптик-механик, настройщик КИПиА',
+            salary: '50 000 – 140 000 ₽'
+        },
+        tags: ['приборы', 'измерения', 'точность']
+    },
+    {
+        id: 10,
+        title: 'Нефтегазовое дело',
+        category: 'engineering',
+        description: 'Разведка, бурение, добыча, транспортировка и переработка нефти и природного газа.',
+        icon: 'fa-oil-can',
+        details: {
+            skills: 'Геология, химия нефти, бурение, трубопроводный транспорт',
+            education: 'Нефтегазовые университеты, горные институты',
+            prospects: 'Инженер-буровик, геолог-нефтяник, оператор нефтепереработки',
+            salary: '80 000 – 300 000 ₽'
+        },
+        tags: ['нефть', 'газ', 'добыча']
+    },
+    {
+        id: 11,
+        title: 'Химическая технология',
+        category: 'engineering',
+        description: 'Разработка химических процессов и производство химических веществ, материалов и продуктов для различных отраслей.',
+        icon: 'fa-flask',
+        details: {
+            skills: 'Органическая и неорганическая химия, лабораторный синтез, техника безопасности',
+            education: 'Химико-технологические институты, химфаки университетов',
+            prospects: 'Химик-технолог, лаборант, инженер-химик на производстве',
+            salary: '50 000 – 160 000 ₽'
+        },
+        tags: ['химия', 'производство', 'лаборатория']
+    },
+    {
+        id: 12,
+        title: 'Информационные системы и программирование',
+        category: 'it',
+        description: 'Разработка программного обеспечения, баз данных и информационных систем для автоматизации бизнес-процессов.',
+        icon: 'fa-code',
+        details: {
+            skills: 'Языки программирования (Python, Java, C#), SQL, алгоритмы, Git',
+            education: 'Факультеты ИТ, колледжи программирования, онлайн-курсы',
+            prospects: 'Разработчик ПО, системный аналитик, архитектор баз данных',
+            salary: '80 000 – 350 000 ₽'
+        },
+        tags: ['программирование', 'базы данных', 'алгоритмы']
+    },
+    {
+        id: 13,
+        title: 'Кибербезопасность и сети',
+        category: 'it',
+        description: 'Защита информации, компьютерных сетей и систем от кибератак, вирусов и несанкционированного доступа.',
+        icon: 'fa-shield-halved',
+        details: {
+            skills: 'Сетевые протоколы, криптография, Linux, этичный хакинг',
+            education: 'Факультеты ИБ, сетевые академии, сертификации CISCO',
+            prospects: 'Специалист по ИБ, пентестер, сетевой администратор',
+            salary: '90 000 – 400 000 ₽'
+        },
+        tags: ['безопасность', 'сети', 'защита']
+    },
+    {
+        id: 14,
+        title: 'Разработка игр и приложений',
+        category: 'it',
+        description: 'Создание компьютерных и мобильных игр, приложений с использованием игровых движков и фреймворков.',
+        icon: 'fa-gamepad',
+        details: {
+            skills: 'C#, C++, Unity, Unreal Engine, геймдизайн, 3D-моделирование',
+            education: 'GameDev-факультеты, школы разработки игр, самообразование',
+            prospects: 'Game-разработчик, Unity-программист, 3D-художник',
+            salary: '70 000 – 300 000 ₽'
+        },
+        tags: ['игры', 'приложения', 'творчество']
+    },
+    {
+        id: 15,
+        title: 'Управление цифровыми продуктами',
+        category: 'it',
+        description: 'Создание стратегии, развитие и управление цифровыми продуктами: от идеи до вывода на рынок и монетизации.',
+        icon: 'fa-rocket',
+        details: {
+            skills: 'Аналитика, UX/UI, Agile, маркетинг, работа с метриками',
+            education: 'Бизнес-школы, менеджмент, продуктовые курсы',
+            prospects: 'Product Manager, Product Owner, руководитель продукта',
+            salary: '100 000 – 450 000 ₽'
+        },
+        tags: ['продукты', 'управление', 'бизнес']
+    },
+    {
+        id: 16,
+        title: 'Тестирование и качество ПО',
+        category: 'it',
+        description: 'Проверка программного обеспечения на ошибки, обеспечение стабильной и корректной работы приложений.',
+        icon: 'fa-bug',
+        details: {
+            skills: 'Методы тестирования, автотесты (Selenium), Jira, SQL, внимательность',
+            education: 'Курсы тестировщиков, технические колледжи',
+            prospects: 'QA-инженер, Automation QA, тест-лид',
+            salary: '60 000 – 220 000 ₽'
+        },
+        tags: ['тестирование', 'качество', 'автоматизация']
+    },
+    {
+        id: 17,
+        title: 'Монтаж и ремонт промышленного оборудования',
+        category: 'technical',
+        description: 'Установка, наладка, техническое обслуживание и ремонт станков, конвейеров и производственных линий.',
+        icon: 'fa-toolbox',
+        details: {
+            skills: 'Слесарное дело, сварка, чтение чертежей, диагностика неисправностей',
+            education: 'Индустриальные колледжи, технические училища',
+            prospects: 'Слесарь-ремонтник, монтажник, наладчик станков с ЧПУ',
+            salary: '45 000 – 120 000 ₽'
+        },
+        tags: ['монтаж', 'ремонт', 'руки']
+    },
+    {
+        id: 18,
+        title: 'Эксплуатация электрического оборудования',
+        category: 'technical',
+        description: 'Обслуживание и ремонт электродвигателей, трансформаторов, распределительных устройств и кабельных линий.',
+        icon: 'fa-plug',
+        details: {
+            skills: 'Электробезопасность, чтение электросхем, работа с мультиметром',
+            education: 'Электромеханические колледжи, энергетические техникумы',
+            prospects: 'Электромонтёр, электромеханик, техник-электрик',
+            salary: '40 000 – 130 000 ₽'
+        },
+        tags: ['электрика', 'обслуживание', 'ремонт']
+    },
+    {
+        id: 19,
+        title: 'Эксплуатация подъёмно-транспортных машин',
+        category: 'technical',
+        description: 'Управление и обслуживание кранов, экскаваторов, бульдозеров, погрузчиков и другой строительной техники.',
+        icon: 'fa-truck',
+        details: {
+            skills: 'Управление спецтехникой, гидравлика, правила безопасности',
+            education: 'Автодорожные колледжи, учебные комбинаты',
+            prospects: 'Машинист крана, экскаваторщик, механик по спецтехнике',
+            salary: '50 000 – 180 000 ₽'
+        },
+        tags: ['техника', 'строительство', 'управление']
+    },
+    {
+        id: 20,
+        title: 'Аддитивные технологии (3D-печать)',
+        category: 'technical',
+        description: 'Создание изделий методом послойного наращивания: от прототипов до готовых деталей из пластика и металла.',
+        icon: 'fa-cubes',
+        details: {
+            skills: '3D-моделирование (Fusion 360, Blender), материаловедение, постобработка',
+            education: 'Технические колледжи, курсы 3D-печати, прототипирование',
+            prospects: 'Технолог 3D-печати, оператор аддитивных установок',
+            salary: '45 000 – 140 000 ₽'
+        },
+        tags: ['3D', 'печать', 'прототипы']
+    },
+    {
+        id: 21,
+        title: 'Оператор станков с ЧПУ',
+        category: 'technical',
+        description: 'Программирование и управление станками с числовым программным управлением для точной обработки деталей.',
+        icon: 'fa-compass-drafting',
+        details: {
+            skills: 'G-код, чтение чертежей, математика, работа в CAD/CAM',
+            education: 'Машиностроительные колледжи, центры подготовки операторов ЧПУ',
+            prospects: 'Оператор ЧПУ, наладчик, технолог-программист',
+            salary: '50 000 – 160 000 ₽'
+        },
+        tags: ['ЧПУ', 'станки', 'программирование']
+    },
+    {
+        id: 22,
+        title: 'Конструкторско-технологическое обеспечение',
+        category: 'engineering',
+        description: 'Разработка конструкторской документации и технологических процессов для производства в машиностроении.',
+        icon: 'fa-pen-ruler',
+        details: {
+            skills: 'КОМПАС-3D, AutoCAD, ЕСКД, материаловедение, сопромат',
+            education: 'Конструкторско-технологические факультеты, машиностроительные колледжи',
+            prospects: 'Инженер-конструктор, технолог, разработчик КД',
+            salary: '55 000 – 160 000 ₽'
+        },
+        tags: ['конструирование', 'технология', 'чертежи']
+    },
+    {
+        id: 23,
+        title: 'Автоматизация технологических процессов',
+        category: 'engineering',
+        description: 'Внедрение автоматизированных систем управления производственными процессами на базе контроллеров и SCADA.',
+        icon: 'fa-diagram-project',
+        details: {
+            skills: 'ПЛК (Siemens, ОВЕН), SCADA, датчики, промышленные сети',
+            education: 'Факультеты автоматизации, АСУ ТП, мехатроника',
+            prospects: 'Инженер АСУ ТП, программист ПЛК, системный интегратор',
+            salary: '70 000 – 200 000 ₽'
+        },
+        tags: ['автоматизация', 'контроллеры', 'SCADA']
+    },
+    {
+        id: 24,
+        title: 'Агроинженерия и землеустройство',
+        category: 'agro',
+        description: 'Инженерное обеспечение сельского хозяйства: техника, мелиорация, геодезия и кадастровый учёт земель.',
+        icon: 'fa-tractor',
+        details: {
+            skills: 'Агротехника, геодезия, работа с GPS/ГЛОНАСС, кадастровые программы',
+            education: 'Аграрные университеты, землеустроительные колледжи',
+            prospects: 'Агроинженер, землеустроитель, кадастровый инженер',
+            salary: '40 000 – 130 000 ₽'
+        },
+        tags: ['сельское хозяйство', 'земля', 'техника']
+    },
+    {
+        id: 25,
+        title: 'Конструирование электронных средств',
+        category: 'engineering',
+        description: 'Проектирование печатных плат, корпусов и технологии производства электронных изделий в CAD-системах.',
+        icon: 'fa-print',
+        details: {
+            skills: 'Altium Designer, KiCad, SolidWorks, технология монтажа',
+            education: 'Радиотехнические факультеты, конструкторские бюро',
+            prospects: 'Инженер-конструктор РЭА, технолог производства электроники',
+            salary: '60 000 – 180 000 ₽'
+        },
+        tags: ['электроника', 'проектирование', 'платы']
+    }
+];
+
+// ===== Инициализация =====
+let currentFilter = 'all';
+let currentSearch = '';
+
+const professionsGrid = document.getElementById('professionsGrid');
+const searchInput = document.getElementById('searchInput');
+const filterTags = document.querySelectorAll('.filter-tag');
+const resultsCount = document.getElementById('resultsCount');
+const noResults = document.getElementById('noResults');
+const modalOverlay = document.getElementById('modalOverlay');
+const modalContent = document.getElementById('modalContent');
+const modalClose = document.getElementById('modalClose');
+const scrollTopBtn = document.getElementById('scrollTop');
+
+// Иконки для карточек
+const cardIcons = {
+    engineering: 'fa-cogs',
+    it: 'fa-laptop-code',
+    technical: 'fa-wrench',
+    agro: 'fa-seedling'
+};
+
+// ===== Генерация карточек =====
+function createProfessionCard(profession, index) {
+    const card = document.createElement('div');
+    card.className = 'profession-card';
+    card.setAttribute('data-category', profession.category);
+    card.style.animationDelay = `${index * 0.05}s`;
+    
+    card.innerHTML = `
+        <div class="card-number">#${profession.id.toString().padStart(2, '0')}</div>
+        <div class="card-icon ${profession.category}">
+            <i class="fas ${profession.icon}"></i>
+        </div>
+        <h3 class="card-title">${profession.title}</h3>
+        <p class="card-description">${profession.description}</p>
+        <div class="card-tags">
+            ${profession.tags.slice(0, 3).map(tag => `<span class="card-tag">${tag}</span>`).join('')}
+        </div>
+        <div class="card-footer">
+            <span class="card-category">${getCategoryName(profession.category)}</span>
+            <span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+        </div>
+    `;
+    
+    card.addEventListener('click', () => openModal(profession));
+    return card;
+}
+
+function getCategoryName(category) {
+    const names = {
+        engineering: 'Инженерное дело',
+        it: 'IT и программирование',
+        technical: 'Техническая специальность',
+        agro: 'Сельское хозяйство'
+    };
+    return names[category] || category;
+}
+
+// ===== Рендеринг =====
+function renderProfessions(filter = 'all', search = '') {
+    professionsGrid.innerHTML = '';
+    
+    let filtered = professions;
+    
+    // Фильтрация по категории
+    if (filter !== 'all') {
+        filtered = filtered.filter(p => p.category === filter);
+    }
+    
+    // Поиск
+    if (search.trim()) {
+        const searchLower = search.toLowerCase().trim();
+        filtered = filtered.filter(p => 
+            p.title.toLowerCase().includes(searchLower) ||
+            p.description.toLowerCase().includes(searchLower) ||
+            p.tags.some(tag => tag.toLowerCase().includes(searchLower)) ||
+            getCategoryName(p.category).toLowerCase().includes(searchLower)
+        );
+    }
+    
+    // Обновление счётчика
+    resultsCount.textContent = filtered.length;
+    
+    // Показ результатов
+    if (filtered.length === 0) {
+        noResults.style.display = 'block';
+        professionsGrid.style.display = 'none';
+    } else {
+        noResults.style.display = 'none';
+        professionsGrid.style.display = 'grid';
+        filtered.forEach((profession, index) => {
+            professionsGrid.appendChild(createProfessionCard(profession, index));
+        });
+    }
+}
+
+// ===== Модальное окно =====
+function openModal(profession) {
+    modalContent.innerHTML = `
+        <div class="modal-icon ${profession.category}">
+            <i class="fas ${profession.icon}"></i>
+        </div>
+        <span class="modal-category">${getCategoryName(profession.category)}</span>
+        <h2 class="modal-title">${profession.title}</h2>
+        <p class="modal-description">${profession.description}</p>
+        <div class="modal-details">
+            <div class="modal-detail-item">
+                <div class="modal-detail-icon" style="background: #1a73e8;">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="modal-detail-text">
+                    <h5>Необходимые навыки</h5>
+                    <p>${profession.details.skills}</p>
+                </div>
+            </div>
+            <div class="modal-detail-item">
+                <div class="modal-detail-icon" style="background: #ff6d00;">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="modal-detail-text">
+                    <h5>Где учиться</h5>
+                    <p>${profession.details.education}</p>
+                </div>
+            </div>
+            <div class="modal-detail-item">
+                <div class="modal-detail-icon" style="background: #00c853;">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="modal-detail-text">
+                    <h5>Карьерные перспективы</h5>
+                    <p>${profession.details.prospects}</p>
+                </div>
+            </div>
+            <div class="modal-detail-item">
+                <div class="modal-detail-icon" style="background: #6c3ce0;">
+                    <i class="fas fa-ruble-sign"></i>
+                </div>
+                <div class="modal-detail-text">
+                    <h5>Уровень дохода</h5>
+                    <p>${profession.details.salary}</p>
+                </div>
+            </div>
+        </div>
+        <div class="modal-tags">
+            ${profession.tags.map(tag => `<span class="modal-tag">#${tag}</span>`).join('')}
+        </div>
+    `;
+    
+    modalOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    modalOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+// ===== Обработчики событий =====
+searchInput.addEventListener('input', (e) => {
+    currentSearch = e.target.value;
+    renderProfessions(currentFilter, currentSearch);
+});
+
+filterTags.forEach(tag => {
+    tag.addEventListener('click', () => {
+        filterTags.forEach(t => t.classList.remove('active'));
+        tag.classList.add('active');
+        currentFilter = tag.getAttribute('data-filter');
+        renderProfessions(currentFilter, currentSearch);
+    });
+});
+
+modalClose.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeModal();
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+});
+
+// Кнопка "Наверх"
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 500) {
+        scrollTopBtn.classList.add('visible');
+    } else {
+        scrollTopBtn.classList.remove('visible');
+    }
+});
+
+scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ===== Запуск =====
+document.addEventListener('DOMContentLoaded', () => {
+    renderProfessions();
+});
