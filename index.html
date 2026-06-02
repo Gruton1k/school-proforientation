@@ -1,0 +1,126 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профориентация 9-11 классов | МАОУ ПМО СО «СОШ №13»</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Шрифты загружаем с запасным вариантом -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+    <!-- Font Awesome локально и через CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="header-overlay"></div>
+        <div class="container">
+            <div class="header-content">
+                <div class="school-badge">
+                    <span class="emoji-icon">🏫</span>
+                    <span>МАОУ ПМО СО «СОШ №13 с УИОП»</span>
+                </div>
+                <h1 class="main-title">
+                    <span class="title-accent"></span> Профессии будущего
+                </h1>
+                <p class="subtitle">Профориентационный навигатор для учащихся 9–11 классов</p>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <span class="emoji-icon">🎓</span>
+                        <span>9-11 классы</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="emoji-icon">💼</span>
+                        <span>Более 100 направлений</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="emoji-icon">🏭</span>
+                        <span>Технический профиль</span>
+                    </div>
+                </div>
+                <a href="#professions" class="scroll-btn">
+                    <span>Выбрать профессию</span>
+                    <span class="arrow-down">▼</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Поиск и фильтры -->
+    <section class="search-section" id="professions">
+        <div class="container">
+            <div class="search-container">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Поиск профессии или направления...">
+                </div>
+                <div class="filter-tags" id="filterTags">
+                    <button class="filter-tag active" data-filter="all">Все направления</button>
+                    <button class="filter-tag" data-filter="engineering">Инженерное дело</button>
+                    <button class="filter-tag" data-filter="it">IT и программирование</button>
+                    <button class="filter-tag" data-filter="technical">Технические специальности</button>
+                    <button class="filter-tag" data-filter="agro">Сельское хозяйство</button>
+                </div>
+                <div class="results-counter">
+                    Найдено: <span id="resultsCount">25</span> профессий
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Карточки профессий -->
+    <section class="professions-section">
+        <div class="container">
+            <div class="professions-grid" id="professionsGrid">
+                <!-- Карточки генерируются через JavaScript -->
+            </div>
+            <div class="no-results" id="noResults" style="display: none;">
+                <span style="font-size: 48px;">🔍</span>
+                <h3>Ничего не найдено</h3>
+                <p>Попробуйте изменить поисковый запрос или выбрать другую категорию</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-content" id="modalContent">
+                <!-- Контент заполняется динамически -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопка "Наверх" -->
+    <button class="scroll-top" id="scrollTop" title="Наверх">↑</button>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>МАОУ ПМО СО «СОШ №13 с УИОП»</h3>
+                    <p>Профориентационный проект для учащихся 9–11 классов</p>
+                    <p class="footer-year">© 2025 Все права защищены</p>
+                </div>
+                <div class="footer-contacts">
+                    <h4>Контакты</h4>
+                    <p><span>📍</span> Свердловская область, г. Полевской</p>
+                    <p><span>📞</span> +7 (34350) X-XX-XX</p>
+                    <p><span>📧</span> school13@polevskoy.ru</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">VK</a>
+                        <a href="#" class="social-link">TG</a>
+                        <a href="#" class="social-link">OK</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
